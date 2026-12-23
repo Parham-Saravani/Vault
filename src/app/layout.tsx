@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Menu />
         <div className="w-full h-full overflow-y-scroll hide-scrollbar">
           <Header />
-          <div className="px-8 py-8 pt-27 max-md:px-4 max-md:py-5">
+          <div className="px-8 py-8 pt-25 max-md:px-4 max-md:py-5 max-md:pt-25">
             {children}
           </div>
         </div>

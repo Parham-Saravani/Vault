@@ -45,7 +45,7 @@ export default function Home() {
                 <th className="text-text-mute text-start text-[14px] pb-2">
                   Owner
                 </th>
-                <th className="text-text-mute text-start text-[14px] pb-2">
+                <th className="text-text-mute text-start text-[14px] pb-2 max-sm:hidden">
                   Modified
                 </th>
                 <th className="text-text-mute text-start text-[14px] pb-2">

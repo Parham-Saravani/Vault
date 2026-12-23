@@ -58,12 +58,12 @@ function FilesTableItem({
           >
             {type.toLocaleUpperCase()}
           </span>
-          <p className=" font-semibold">{name}</p>
+          <p className=" font-semibold max-sm:text-sm">{name}</p>
         </div>
       </td>
-      <td className="text-text-mute font-medium">{Owner}</td>
-      <td className="text-text-mute font-medium">{Modified}</td>
-      <td className="text-text-mute font-medium">{Size}</td>
+      <td className="text-text-mute font-medium max-md:text-sm">{Owner}</td>
+      <td className="text-text-mute font-medium max-md:text-sm max-sm:hidden">{Modified}</td>
+      <td className="text-text-mute font-medium max-md:text-sm">{Size}</td>
     </tr>
   );
 }
