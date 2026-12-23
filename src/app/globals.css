@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
 @theme {
   --color-Ink: #0c2427;
   --color-Ink-shade700: #163639;

@@ -1,10 +1,36 @@
 "use client";
 
 import type { MenuNavigationButtonProps } from "@/types/type";
+import {
+  Clock,
+  Folder,
+  LayoutGrid,
+  LucideIcon,
+  Settings,
+  Star,
+  Trash,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const icons: Record<string, LucideIcon> = {
+  LayoutGrid: LayoutGrid,
+  Folder: Folder,
+  Users: Users,
+  Clock: Clock,
+  Star: Star,
+  Trash: Trash,
+  Settings: Settings,
+};
+
+function Icon({ name }: { name: string }) {
+  const Icon = icons[name];
+  return <Icon className="text-inherit size-5 max-lg:size-5.5"/>;
+}
+
 function MenuNavigationButton({
+  iconName,
   title,
   href,
 }: MenuNavigationButtonProps) {
@@ -13,9 +39,10 @@ function MenuNavigationButton({
   return (
     <Link
       href={href}
-      className={`flex text-sm font-inter px-3 rounded-md h-11.25 leading-11.5 mt-1 w-full ${pathname === href ? "text-surface bg-Ink-shade700" : "text-sidebar-text"} hover:bg-Ink-shade700 transition-colors duration-300`}
+      className={`flex items-center text-sm font-inter px-3 max-lg:px-2 rounded-md h-11.25 max-lg:h-10 leading-11.5 mt-1 w-full ${pathname === href ? "bg-Ink-shade700 text-brass-accent" : "text-text-mute"} hover:bg-Ink-shade700 transition-colors duration-300`}
     >
-      <p className="ml-3">{title}</p>
+      {<Icon name={iconName} />}
+      <p className={`${pathname === href ? "text-surface" : 'text-sidebar-text'} ml-3 max-lg:hidden`}>{title}</p>
     </Link>
   );
 }
