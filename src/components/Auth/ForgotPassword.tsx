@@ -61,7 +61,6 @@ function ForgotPassword({ setCurrentStage }: ForgotPasswordProps) {
           onClick={() => {
             setError(false);
             setEmail("");
-            setCurrentStage("forgotPassword");
           }}
           className="mt-2 hover:underline font-inter text-[13px] gap-1 cursor-pointer text-teal-primary hover:text-teal-hover transition-colors duration-300 w-full flex justify-center items-center"
         >

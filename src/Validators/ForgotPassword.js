@@ -1,7 +1,7 @@
 import * as z from "zod";
 
 export const forgotPasswordValidator = z.object({
-  email: z.string().email(),
+  email: z.email(),
 });
 
 export const tempPasswordValidator = z.object({
