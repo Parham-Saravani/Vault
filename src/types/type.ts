@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { Dispatch, ReactNode, SetStateAction } from "react";
 
 export type MenuItem = {
   icon: string;
@@ -36,3 +36,28 @@ export type FilesTableItemProps = {
   Modified: string;
   Size: string;
 };
+
+export type LayoutProp = {
+  children: ReactNode;
+};
+
+export type AuthHeaderProps = {
+  title: string;
+  decription: string;
+};
+
+export type AuthInputProps = {
+  errorMessage: string;
+  error: boolean;
+  placeholder: string;
+  value: string;
+  setState: Dispatch<SetStateAction<string>>;
+  type: string;
+  label: string;
+};
+
+export type ForgotPasswordProps = {
+  setCurrentStage: Dispatch<SetStateAction<stage>>;
+};
+
+export type stage = "forgotPassword" | "tempPassword" | "updatePassword";
