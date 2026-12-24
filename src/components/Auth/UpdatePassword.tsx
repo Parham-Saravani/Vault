@@ -1,11 +1,10 @@
 import Image from "next/image";
 import AuthHeader from "./AuthHeader";
 import AuthInput from "./AuthInput";
-import { ForgotPasswordProps } from "@/types/type";
 import { useState } from "react";
 import { updatePasswordValidator } from "@/Validators/ForgotPassword";
 
-function UpdatePassword({ setCurrentStage }: ForgotPasswordProps) {
+function UpdatePassword() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordError, setPasswordError] = useState(false);

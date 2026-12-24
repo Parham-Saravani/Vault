@@ -23,7 +23,7 @@ function ForgotPasswordFlow() {
   ) : currentStage === "tempPassword" ? (
     <TempPassword setCurrentStage={setCurrentStage} />
   ) : (
-    <UpdatePassword setCurrentStage={setCurrentStage} />
+    <UpdatePassword />
   );
 }
 
