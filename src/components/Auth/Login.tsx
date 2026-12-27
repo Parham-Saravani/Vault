@@ -14,6 +14,24 @@ function Login() {
   const [passwordError, setPasswordError] = useState(false);
   const [emailError, setEmailError] = useState(false);
 
+  const loginHandler = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    const validator = loginValidator.safeParse({ email, password });
+    if (!validator.success) {
+      if (validator.error.issues[0].path.includes("email")) {
+        setEmailError(true);
+      } else {
+        setPasswordErrorMessage(validator.error.issues[0].message);
+
+        setEmailError(false);
+        setPasswordError(true);
+      }
+      return;
+    }
+    setPasswordError(false);
+    setEmailError(false);
+  };
+
   const clearData = () => {
     setEmail("");
     setPassword("");
@@ -69,23 +87,7 @@ function Login() {
 
       <div className="my-4 space-y-3">
         <button
-          onClick={(evemt) => {
-            evemt.preventDefault();
-            const validator = loginValidator.safeParse({ email, password });
-            if (!validator.success) {
-              if (validator.error.issues[0].path.includes("email")) {
-                setEmailError(true);
-              } else {
-                setPasswordErrorMessage(validator.error.issues[0].message);
-
-                setEmailError(false);
-                setPasswordError(true);
-              }
-              return;
-            }
-            setPasswordError(false);
-            setEmailError(false);
-          }}
+          onClick={(event) => loginHandler(event)}
           type="submit"
           className="w-full bg-teal-primary hover:bg-teal-hover transition-colors duration-300 py-4 rounded-xl font-inter font-semibold text-surface cursor-pointer text-sm"
         >

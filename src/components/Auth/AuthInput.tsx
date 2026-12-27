@@ -14,6 +14,7 @@ function AuthInput({
   errorMessage,
 }: AuthInputProps) {
   const id = useId();
+
   return (
     <div className="flex flex-col">
       <label
@@ -26,12 +27,15 @@ function AuthInput({
         value={value}
         onChange={(event) => setState(event.target.value)}
         autoComplete="off"
-        className={`px-3 py-3.5 bg-surface placeholder:text-text-mute font-inter text-[13px] mt-2 border ${error ? "border-error!" : "border-border"} rounded-lg w-full focus:border-teal-primary/70 outline-none transition-colors duration-300`}
+        className={`pl-3 pr-11 py-3.5 bg-surface placeholder:text-text-mute font-inter text-[13px] mt-2 border ${error ? "border-error!" : "border-border"} rounded-lg w-full focus:border-teal-primary/70 outline-none transition-colors duration-300`}
         id={id + label}
         type={type}
         placeholder={placeholder}
       />
-      <span className={`flex items-center font-inter text-xs text-error transition-all duration-300 ${error && errorMessage?.length ? 'opacity-100 h-8' : "opacity-0 h-0"}`}>
+
+      <span
+        className={`flex items-center font-inter text-xs text-error transition-all duration-300 ${error && errorMessage?.length ? "opacity-100 h-8" : "opacity-0 h-0"}`}
+      >
         <TriangleExclamationPoint size={15} />
         <p className="ml-1 mt-px">{errorMessage}</p>
       </span>

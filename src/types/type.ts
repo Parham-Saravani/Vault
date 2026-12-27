@@ -61,3 +61,16 @@ export type ForgotPasswordProps = {
 };
 
 export type stage = "forgotPassword" | "tempPassword" | "updatePassword";
+
+export type signUpData = {
+  fullName: string;
+  email: string;
+  password: string;
+  acceptTerms: boolean;
+};
+
+export type userData = { userName: string; email: string; imageurl: string | null };
+export type useUserDataData = {
+  userData: userData | null;
+  setUserData: (data: userData) => void;
+};

@@ -5,10 +5,19 @@ import AuthHeader from "./AuthHeader";
 import AuthInput from "./AuthInput";
 import { Check, TriangleExclamationPoint } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import React, { useState } from "react";
 import signupValidator from "../../Validators/signupValidator";
+import axiosInstance from "@/services/instance";
+import { useRouter } from "next/navigation";
+import useUserData from "@/stores/useUserData";
+
+const errors = {
+  EMAIL_USED: "An account with this email already exists.",
+};
 
 function SignUp() {
+  const router = useRouter();
+  const setUserData = useUserData((state) => state.setUserData);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,6 +26,7 @@ function SignUp() {
   const [passwordError, setPasswordError] = useState(false);
   const [isCheckboxChecked, setIsCheckboxChecked] = useState(false);
   const [showCheckboxError, setShowCheckboxError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const inputs = [
     {
@@ -44,7 +54,7 @@ function SignUp() {
       error: passwordError,
       label: "Password",
       placeholder: "At least 8 characters",
-      type: "text",
+      type: "password",
     },
   ];
   const clearErrors = () => {
@@ -52,6 +62,51 @@ function SignUp() {
     setFullNameError(false);
     setEmailError(false);
     setPasswordError(false);
+  };
+
+  const signUpHandler = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    const validator = signupValidator.safeParse({
+      fullName,
+      email,
+      password,
+      acceptTerms: isCheckboxChecked,
+    });
+    if (!validator.success) {
+      if (validator.error.issues[0].path.includes("fullName")) {
+        setFullNameError(true);
+      } else if (validator.error.issues[0].path.includes("email")) {
+        setFullNameError(false);
+        setEmailError(true);
+      } else if (validator.error.issues[0].path.includes("password")) {
+        setFullNameError(false);
+        setEmailError(false);
+        setPasswordError(true);
+      } else {
+        setFullNameError(false);
+        setEmailError(false);
+        setPasswordError(false);
+        setShowCheckboxError(true);
+      }
+      return;
+    }
+    const res = axiosInstance.post("/api/auth/register", {
+      fullName,
+      email,
+      password,
+      acceptTerms: isCheckboxChecked,
+    });
+
+    const status = await res;
+
+    if (status.data.message === "EMAIL_USED") {
+      setErrorMessage(errors["EMAIL_USED"]);
+    } else if (status.data.message === "ACCOUNT_CREATED") {      
+      router.replace("/");
+      setUserData(status.data.userData);
+      setErrorMessage("");
+    }
+    clearErrors();
   };
 
   return (
@@ -98,37 +153,15 @@ function SignUp() {
         </p>
       </span>
 
+      <p
+        className={`mt-3 w-full flex justify-center items-center rounded-xl transition-all duration-300 ${errorMessage ? "opacity-100 scale-100 h-13" : "opacity-0 scale-95 h-0"} text-center bg-red-600/10 text-error font-inter font-semibold text-xs`}
+      >
+        {errorMessage}
+      </p>
+
       <div className="my-3 space-y-3">
         <button
-          onClick={(event) => {
-            event.preventDefault();
-            const validator = signupValidator.safeParse({
-              fullName,
-              email,
-              password,
-              acceptTerms: isCheckboxChecked,
-            });
-            if (!validator.success) {
-              if (validator.error.issues[0].path.includes("fullName")) {
-                setFullNameError(true);
-              } else if (validator.error.issues[0].path.includes("email")) {
-                setFullNameError(false);
-                setEmailError(true);
-              } else if (validator.error.issues[0].path.includes("password")) {
-                setFullNameError(false);
-                setEmailError(false);
-                setPasswordError(true);
-              } else {
-                setFullNameError(false);
-                setEmailError(false);
-                setPasswordError(false);
-                setShowCheckboxError(true);
-              }
-              return;
-            }
-
-            clearErrors();
-          }}
+          onClick={(event) => signUpHandler(event)}
           type="submit"
           className="w-full bg-teal-primary hover:bg-teal-hover transition-colors duration-300 py-4 rounded-xl font-inter font-semibold text-surface cursor-pointer text-sm"
         >

@@ -1,7 +1,14 @@
+"use client";
+
+import useUserData from "@/stores/useUserData";
 import { ChevronDown } from "lucide-react";
 import DropDown from "./DropDown";
+import { useEffect } from "react";
+import axiosInstance from "@/services/instance";
 
 function HeaderUserDetail() {
+  const userData = useUserData((state) => state.userData);
+
   return (
     <div className="group flex items-center gap-4 relative">
       <button className="w-11 h-11 bg-[#CFE5DF] cursor-pointer rounded-full flex justify-center items-center text-Ink font-inter font-bold text-sm">
