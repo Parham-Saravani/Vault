@@ -77,7 +77,7 @@ function HeaderUserDetail() {
       /> */}
       <button className="flex items-center gap-1 cursor-pointer max-sm:hidden">
         <div>
-          <p className="font-inter text-[15px] font-semibold">
+          <p className="font-inter text-[15px] font-semibold truncate w-35">
             {userData?.fullName}
           </p>
           <p className="font-inter text-xs w-fit">

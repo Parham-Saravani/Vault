@@ -30,11 +30,12 @@ export type MainSectionProps = {
 };
 
 export type FilesTableItemProps = {
+  id?:string
   name: string;
   type: string;
-  Owner: string;
-  Modified: string;
-  Size: string;
+  owner: string;
+  modified: string;
+  size: string;
 };
 
 export type LayoutProp = {
@@ -84,4 +85,11 @@ export type CreateUserQueryData = {
   fullName: string;
   email: string;
   hashedPassword: string;
+};
+
+export type userStorageDataType = {
+  files_count: number;
+  shared_files: number;
+  storage_used: string;
+  total_storage: number;
 };

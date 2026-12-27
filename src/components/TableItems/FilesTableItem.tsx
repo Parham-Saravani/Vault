@@ -1,3 +1,6 @@
+"use client";
+
+import useUserData from "@/stores/useUserData";
 import { FilesTableItemProps } from "@/types/type";
 
 const fileColors: Record<string, string> = {
@@ -39,14 +42,34 @@ const fileColors: Record<string, string> = {
   exe: "#475569",
 };
 
+const months: { [key: string]: string } = {
+  January: "Jan",
+  February: "Feb",
+  March: "Mar",
+  April: "Apr",
+  May: "May",
+  June: "Jun",
+  July: "Jul",
+  August: "Aug",
+  September: "Sep",
+  October: "Oct",
+  November: "Nov",
+  December: "Dec",
+};
+
 function FilesTableItem({
   name,
   type,
-  Owner,
-  Modified,
-  Size,
+  owner,
+  modified,
+  size,
 }: FilesTableItemProps) {
+  const userData = useUserData((state) => state.userData);
   const color = fileColors[type];
+  const date = new Date(modified);
+  const shortDate = date.toLocaleDateString("en-US", { month: "long" });
+  const day = date.toLocaleDateString("en-US", { day: "2-digit" });
+  const fileOwner = userData?.fullName === owner ? "You" : owner;
 
   return (
     <tr className="border-t rounded-xl border-border">
@@ -61,9 +84,13 @@ function FilesTableItem({
           <p className=" font-semibold max-sm:text-sm">{name}</p>
         </div>
       </td>
-      <td className="text-text-mute font-medium max-md:text-sm">{Owner}</td>
-      <td className="text-text-mute font-medium max-md:text-sm max-sm:hidden">{Modified}</td>
-      <td className="text-text-mute font-medium max-md:text-sm">{Size}</td>
+      <td className="text-text-mute font-medium max-md:text-sm max-w-0">
+        {owner}
+      </td>
+      <td className="text-text-mute font-medium max-md:text-sm max-sm:hidden">
+        {months[shortDate] + " " + day}
+      </td>
+      <td className="text-text-mute font-medium max-md:text-sm">{size}</td>
     </tr>
   );
 }

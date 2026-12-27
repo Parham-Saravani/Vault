@@ -4,7 +4,12 @@ import Link from "next/link";
 import { Metadata } from "next";
 import MainSection from "@/components/MainSection";
 import FilesTableItem from "@/components/TableItems/FilesTableItem";
-import { data, mainPageStats } from "@/tempData";
+import { cookies } from "next/headers";
+import { takeLatestFilesQuery, userStorageDataQuery } from "@/lib/query";
+import { connection } from "next/server";
+import { FilesTableItemProps } from "@/types/type";
+import { FolderOpen } from "lucide-react";
+import EmptyRecentFiles from "@/components/EmptyState/EmptyRecentFiles";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -21,7 +26,40 @@ function Button() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  await connection();
+
+  const cookie = await cookies();
+  const token = cookie.get("auth-token")?.value;
+  if (!token) {
+    throw new Error("Token not found");
+  }
+  const userStorageData = await userStorageDataQuery(token);
+  const latestFiles = await takeLatestFilesQuery(token);
+
+  const mainPageStats = [
+    {
+      title: "Storage used",
+      description: `of ${userStorageData.total_storage} MB`,
+      value: userStorageData.storage_used,
+    },
+    {
+      title: "Total files",
+      description: "+0 this week",
+      value: userStorageData.files_count,
+    },
+    {
+      title: "Shared items",
+      description: "with 0 people",
+      value: userStorageData.shared_files,
+    },
+    {
+      title: "Uploads today",
+      description: "+0 files uploaded today",
+      value: 0,
+    },
+  ];
+
   return (
     <>
       <PageHeader title="Overview" description="Your workspace at a glance">
@@ -36,30 +74,40 @@ export default function Home() {
 
       <MainSection title="Recent activity">
         <div>
-          <table className="w-full font-inter ">
-            <thead>
-              <tr>
-                <th className="text-text-mute text-start text-[14px] pl-4 pb-2">
-                  Name
-                </th>
-                <th className="text-text-mute text-start text-[14px] pb-2">
-                  Owner
-                </th>
-                <th className="text-text-mute text-start text-[14px] pb-2 max-sm:hidden">
-                  Modified
-                </th>
-                <th className="text-text-mute text-start text-[14px] pb-2">
-                  Size
-                </th>
-              </tr>
-            </thead>
+          {latestFiles.length ? (
+            <table className="w-full table-fixed font-inter ">
+              <colgroup>
+                <col className="w-[55%]" />
+                <col className="w-[20%]" />
+                <col className="w-[15%]" />
+                <col className="w-[10%]" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th className="text-text-mute text-start text-[14px] pl-4 pb-2">
+                    Name
+                  </th>
+                  <th className="text-text-mute text-start text-[14px] pb-2">
+                    Owner
+                  </th>
+                  <th className="text-text-mute text-start text-[14px] pb-2 max-sm:hidden">
+                    Modified
+                  </th>
+                  <th className="text-text-mute text-start text-[14px] pb-2">
+                    Size
+                  </th>
+                </tr>
+              </thead>
 
-            <tbody>
-              {data.map((item) => (
-                <FilesTableItem key={item.id} {...item} />
-              ))}
-            </tbody>
-          </table>
+              <tbody className="w-full">
+                {latestFiles.map((item: FilesTableItemProps) => (
+                  <FilesTableItem key={item.id} {...item} />
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <EmptyRecentFiles />
+          )}
         </div>
       </MainSection>
     </>

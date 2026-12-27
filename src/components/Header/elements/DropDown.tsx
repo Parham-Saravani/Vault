@@ -7,7 +7,7 @@ function DropDown() {
   return (
     <ul className="absolute right-0 top-12.5 z-50 w-56 rounded-xl border border-border bg-surface p-2 shadow-lg shadow-black/5 opacity-0 invisible scale-[0.98] transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:scale-100">
       <li className="px-3 py-2.5 hidden max-sm:block">
-        <h4 className="font-inter font-semibold text-sm text-Ink">
+        <h4 className="font-inter font-semibold text-sm w-32 text-Ink truncate">
           {userData?.fullName || "NA"}
         </h4>
         <p className="font-inter font-normal text-[12px] text-text-mute truncate">

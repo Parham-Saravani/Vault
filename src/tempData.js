@@ -33,25 +33,4 @@ export const data = [
   },
 ];
 
-export const mainPageStats = [
-  {
-    title: "Storage used",
-    description: "of 100 GB",
-    value: "68.4 GB",
-  },
-  {
-    title: "Total files",
-    description: "+36 this week",
-    value: 1_284,
-  },
-  {
-    title: "Shared items",
-    description: "with 14 people",
-    value: 91,
-  },
-  {
-    title: "Uploads today",
-    description: "1 needs attention",
-    value: 5,
-  },
-];
+
