@@ -63,7 +63,7 @@ export type ForgotPasswordProps = {
 export type stage = "forgotPassword" | "tempPassword" | "updatePassword";
 
 export type signUpData = {
-  userName: string;
+  fullName: string;
   email: string;
   password: string;
   acceptTerms: boolean;

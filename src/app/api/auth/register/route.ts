@@ -18,9 +18,16 @@ export async function POST(request: Request) {
     try {
       const createUserStatus = await pool.query(
         `INSERT INTO users("fullName", email , password)
-        VALUES($1, $2, $3)
-        RETURNING id, email, "fullName", imageurl`,
+          VALUES($1, $2, $3)
+          RETURNING id, email, "fullName", imageurl`,
         [data.fullName, data.email, hashedPassword],
+      );
+      const createUserStorage = await pool.query(
+        `
+        INSERT INTO storage(user_id)
+          VALUES($1)
+        `,
+        [createUserStatus.rows[0].id],
       );
       const token = generateToken(createUserStatus.rows[0].id);
       const userData = {
