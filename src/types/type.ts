@@ -79,3 +79,9 @@ export type useUserDataData = {
   userData: userData | null;
   setUserData: (data: userData) => void;
 };
+
+export type CreateUserQueryData = {
+  fullName: string;
+  email: string;
+  hashedPassword: string;
+};

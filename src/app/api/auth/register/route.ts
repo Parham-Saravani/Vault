@@ -1,14 +1,13 @@
-import connectToDataBase from "@/lib/db";
 import generateToken from "@/lib/generateToken";
 import { signUpData } from "@/types/type";
 import signupValidator from "@/Validators/signupValidator";
 import { DatabaseError } from "pg";
 import bcrypt from "bcrypt";
+import { createUserStorage, registerNewUser } from "@/lib/query";
 
 const hashRounds = 10;
 
 export async function POST(request: Request) {
-  const pool = await connectToDataBase();
   const data: signUpData = await request.json();
   const validateData = signupValidator.safeParse(data);
 
@@ -16,25 +15,20 @@ export async function POST(request: Request) {
     const hashedPassword = await bcrypt.hash(data.password, hashRounds);
 
     try {
-      const createUserStatus = await pool.query(
-        `INSERT INTO users("fullName", email , password)
-          VALUES($1, $2, $3)
-          RETURNING id, email, "fullName", imageurl`,
-        [data.fullName, data.email, hashedPassword],
-      );
-      const createUserStorage = await pool.query(
-        `
-        INSERT INTO storage(user_id)
-          VALUES($1)
-        `,
-        [createUserStatus.rows[0].id],
-      );
-      const token = generateToken(createUserStatus.rows[0].id);
+      const createdUserData = await registerNewUser({
+        fullName: data.fullName,
+        email: data.email,
+        hashedPassword,
+      });
+      await createUserStorage(createdUserData.id);
+
+      const token = generateToken(createdUserData.id);
       const userData = {
-        fullName: createUserStatus.rows[0].fullName,
-        email: createUserStatus.rows[0].email,
-        imageurl: createUserStatus.rows[0].imageurl,
+        fullName: createdUserData.fullName,
+        email: createdUserData.email,
+        imageurl: createdUserData.imageurl,
       };
+
       return new Response(
         JSON.stringify({ userData, message: "ACCOUNT_CREATED" }),
         {

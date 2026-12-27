@@ -97,8 +97,7 @@ function SignUp() {
       acceptTerms: isCheckboxChecked,
     });
 
-    const status = await res;
-
+    const status = await res;    
     if (status.data.message === "EMAIL_USED") {
       setErrorMessage(errors["EMAIL_USED"]);
     } else if (status.data.message === "ACCOUNT_CREATED") {      
