@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       );
       const token = generateToken(createUserStatus.rows[0].id);
       const userData = {
-        userName: createUserStatus.rows[0].fullName,
+        fullName: createUserStatus.rows[0].fullName,
         email: createUserStatus.rows[0].email,
         imageurl: createUserStatus.rows[0].imageurl,
       };
