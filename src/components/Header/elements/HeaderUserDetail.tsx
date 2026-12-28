@@ -64,7 +64,7 @@ function HeaderUserDetail() {
   }
   
   return (
-    <div className="group flex items-center gap-4 relative">
+    <div className="group flex items-center gap-3 relative">
       <button className="w-11 h-11 bg-[#CFE5DF] cursor-pointer rounded-full flex justify-center items-center text-Ink font-inter font-bold text-sm">
         {userData?.fullName[0].toLocaleUpperCase()}
       </button>
@@ -75,9 +75,9 @@ function HeaderUserDetail() {
         src={"https://avatars.githubusercontent.com/u/192693592?s=60&v=4"}
         alt="user-profile-image"
       /> */}
-      <button className="flex items-center gap-1 cursor-pointer max-sm:hidden">
+      <button className="flex items-center gap-1.5 cursor-pointer max-sm:hidden">
         <div>
-          <p className="font-inter text-[15px] font-semibold truncate w-35">
+          <p className="font-inter text-[15px] font-semibold truncate max-w-35">
             {userData?.fullName}
           </p>
           <p className="font-inter text-xs w-fit">

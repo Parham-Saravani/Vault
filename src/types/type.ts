@@ -30,7 +30,7 @@ export type MainSectionProps = {
 };
 
 export type FilesTableItemProps = {
-  id?:string
+  id?: string;
   name: string;
   type: string;
   owner: string;
@@ -92,4 +92,13 @@ export type userStorageDataType = {
   shared_files: number;
   storage_used: string;
   total_storage: number;
+};
+
+export type UploadTableItemType = {
+  id: string;
+  type: string;
+  name: string;
+  progress: number;
+  speed: string;
+  timeLeft: string;
 };

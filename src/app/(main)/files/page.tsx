@@ -1,9 +1,8 @@
-import React from 'react'
+import MyFiles from "@/components/MyFiles/MyFiles";
+
 
 function page() {
-  return (
-    <div>page</div>
-  )
+  return <MyFiles />;
 }
 
-export default page
+export default page;

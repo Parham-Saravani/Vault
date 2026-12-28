@@ -44,10 +44,12 @@ export const userStorageDataQuery = async (token: string) => {
     const storageData: userStorageDataType = storageDataQuery.rows[0];
     return storageData;
   } catch (error) {
+    console.log(error);
+    
     if (error instanceof DatabaseError) {
       throw new Error("Database Error => ", error);
     }
-    throw new Error(error as string);
+    throw new Error("Something happend");
   }
 };
 
@@ -55,6 +57,7 @@ export const takeLatestFilesQuery = async (token: string) => {
   try {
     const pool = await connectToDataBase();
     const userID = verifyToken(token);
+    
     const latestFiles = await pool.query(`
       SELECT files.id, users."fullName" AS owner , files.name, files.size, files.type , files.modified FROM files 
         JOIN users

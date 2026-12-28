@@ -1,0 +1,102 @@
+export const fileColors: Record<string, string> = {
+  // Documents
+  pdf: "#B94040",
+  doc: "#185ABD",
+  docx: "#185ABD",
+  xls: "#107C41",
+  xlsx: "#107C41",
+  ppt: "#C43E1C",
+  pptx: "#C43E1C",
+  csv: "#16865A",
+  txt: "#64748B",
+  md: "#343A40",
+  rtf: "#64748B",
+  odt: "#4094D0",
+  ods: "#107C41",
+  odp: "#C43E1C",
+
+  // Data
+  json: "#B58B25",
+  xml: "#D97706",
+  yaml: "#CB171E",
+  yml: "#CB171E",
+  toml: "#9C4221",
+
+  // Development
+  html: "#E34F26",
+  css: "#1572B6",
+  scss: "#CC6699",
+  sass: "#CC6699",
+  less: "#1D365D",
+  js: "#D6A928",
+  mjs: "#D6A928",
+  cjs: "#D6A928",
+  ts: "#3178C6",
+  tsx: "#3178C6",
+  jsx: "#61DAFB",
+  vue: "#42B883",
+  svelte: "#FF3E00",
+  php: "#777BB4",
+  py: "#3776AB",
+  java: "#E76F00",
+  c: "#555555",
+  cpp: "#00599C",
+  cs: "#68217A",
+  go: "#00ADD8",
+  rs: "#DEA584",
+  sql: "#E38C00",
+  sh: "#4EAA25",
+
+  // Images
+  png: "#0E7490",
+  jpg: "#0E7490",
+  jpeg: "#0E7490",
+  svg: "#E9A23B",
+  gif: "#8B5CF6",
+  webp: "#0F766E",
+  bmp: "#0E7490",
+  ico: "#0E7490",
+  tiff: "#0E7490",
+  heic: "#0E7490",
+
+  // Videos
+  mp4: "#367A9A",
+  mov: "#2563EB",
+  mkv: "#7C3AED",
+  avi: "#367A9A",
+  webm: "#0F766E",
+  wmv: "#2563EB",
+  flv: "#9333EA",
+  m4v: "#367A9A",
+
+  // Audio
+  mp3: "#9333EA",
+  wav: "#7C3AED",
+  ogg: "#9333EA",
+  flac: "#7C3AED",
+  aac: "#9333EA",
+  m4a: "#9333EA",
+  wma: "#9333EA",
+
+  // Archives
+  zip: "#88742D",
+  rar: "#A16207",
+  "7z": "#A16207",
+  tar: "#88742D",
+  gz: "#88742D",
+  bz2: "#88742D",
+
+  // Design
+  fig: "#142D2B",
+  psd: "#075985",
+  ai: "#A34B16",
+  sketch: "#F7B500",
+  xd: "#FF61F6",
+
+  // Applications
+  apk: "#3DDC84",
+  exe: "#475569",
+  msi: "#475569",
+  dmg: "#64748B",
+  iso: "#64748B",
+};

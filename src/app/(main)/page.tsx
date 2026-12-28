@@ -8,7 +8,6 @@ import { cookies } from "next/headers";
 import { takeLatestFilesQuery, userStorageDataQuery } from "@/lib/query";
 import { connection } from "next/server";
 import { FilesTableItemProps } from "@/types/type";
-import { FolderOpen } from "lucide-react";
 import EmptyRecentFiles from "@/components/EmptyState/EmptyRecentFiles";
 
 export const metadata: Metadata = {
@@ -31,6 +30,8 @@ export default async function Home() {
 
   const cookie = await cookies();
   const token = cookie.get("auth-token")?.value;
+  console.log(token);
+  
   if (!token) {
     throw new Error("Token not found");
   }

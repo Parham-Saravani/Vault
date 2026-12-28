@@ -13,31 +13,31 @@ const menuBtns: MenuItem[] = [
     title: "My Files",
     href: "/files",
   },
-  {
-    icon: "Users",
-    title: "Shared Files",
-    href: "/share",
-  },
-  {
-    icon: "Clock",
-    title: "Recent",
-    href: "/recent",
-  },
-  {
-    icon: "Star",
-    title: "Starred",
-    href: "/starred",
-  },
-  {
-    icon: "Trash",
-    title: "Trash",
-    href: "/trash",
-  },
-  {
-    icon: "Settings",
-    title: "Settings",
-    href: "/settings",
-  },
+  // {
+  //   icon: "Users",
+  //   title: "Shared Files",
+  //   href: "/share",
+  // },
+  // {
+  //   icon: "Clock",
+  //   title: "Recent",
+  //   href: "/recent",
+  // },
+  // {
+  //   icon: "Star",
+  //   title: "Starred",
+  //   href: "/starred",
+  // },
+  // {
+  //   icon: "Trash",
+  //   title: "Trash",
+  //   href: "/trash",
+  // },
+  // {
+  //   icon: "Settings",
+  //   title: "Settings",
+  //   href: "/settings",
+  // },
 ];
 
 function Menu() {
