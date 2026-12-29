@@ -122,5 +122,4 @@ export type createUserFileEndpointType = {
 export type UpdateUserStorageType = {
   size: string;
   token: string;
-  filesCount: number;
 };

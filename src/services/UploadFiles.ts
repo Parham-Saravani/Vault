@@ -11,21 +11,16 @@ const handleFileUploading = async ({
   setFiles,
 }: FileUploadFunctionType) => {
   if (!files) return;
-  const filesCount = files.length;
-  console.log(files);
-  console.log(files.length);
 
   Array.from(files).forEach(async (file) => {
     try {
       const controller = new AbortController();
       const formData = new FormData();
       const id = crypto.randomUUID();
-      const fileSize = calculateFileSize(file?.size);
       const fileType = file?.name.split(".").at(-1) || "Unknown";
 
-      if (fileSize > 10) {
+      if (calculateFileSize(file?.size) > 10) {
         showErrorToast("File size must not exceed 10 MB.");
-        console.error("File > 10", fileSize);
         return;
       }
       const newFile: UploadTableItemType = {
@@ -86,8 +81,7 @@ const handleFileUploading = async ({
         const res = await axiosInstance.post("/api/upload/file", {
           name: file.name,
           type: fileType,
-          size: fileSize,
-          filesCount,
+          size: file.size,
         });
         console.log(res);
       }

@@ -32,7 +32,6 @@ export default async function Home() {
 
   const cookie = await cookies();
   const token = cookie.get("auth-token")?.value;
-  console.log(token);
 
   if (!token) {
     throw new Error("Token not found");

@@ -129,9 +129,9 @@ export const createUserFile = async (data: createUserFileEndpointType) => {
 export const updateUserStorage = async ({
   token,
   size,
-  filesCount,
 }: UpdateUserStorageType) => {
   try {
+    
     const pool = await connectToDataBase();
     const userID = verifyToken(token);
 
@@ -141,7 +141,7 @@ export const updateUserStorage = async ({
         SET files_count = files_count + $1 , storage_used = storage_used + $2
         WHERE user_id = $3
       `,
-      [filesCount, size, userID],
+      [1, size, userID],
     );
 
     return "updated";
