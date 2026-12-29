@@ -1,20 +1,24 @@
 import handleFileUploading from "@/services/UploadFiles";
 import { UploadTableItemType } from "@/types/type";
 import { UploadCloud } from "lucide-react";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { motion } from "motion/react";
 function Upload({
   setFiles,
 }: {
   setFiles: Dispatch<SetStateAction<UploadTableItemType[]>>;
 }) {
+  const [isDragged, setIsDragged] = useState(false);
   return (
     <motion.div
-      onDragStart={() => {
-        console.log("dragged");
+      onDragEnter={() => setIsDragged(true)}
+      onDragOver={(event) => event.preventDefault()}
+      onDragLeave={() => setIsDragged(false)}
+      onDrop={(event) => {
+        event.preventDefault();
+        handleFileUploading({ files: event.dataTransfer.files, setFiles });
       }}
-      onDrop={() => console.log("drop")}
-      className="font-inter mt-6 space-y-3 flex justify-center items-center flex-col w-full h-75 max-sm:h-65 bg-[#EDF6F3] rounded-xl px-6 border-2 border-dashed border-teal-primary"
+      className={`font-inter mt-6 space-y-3 flex justify-center items-center flex-col w-full h-75 max-sm:h-65 bg-[#EDF6F3] rounded-xl px-6 border-2 border-dashed ${isDragged ? "border-teal-primary bg-teal-tint" : "border-teal-primary/50"} transition-all duration-300`}
     >
       <UploadCloud className="bg-Ink text-brass-accent rounded-xl px-3 py-3 max-sm:py-2 max-sm:px-2 w-15 h-15 max-sm:size-10 size-15" />
       <h3 className="font-gortesk font-bold text-lg max-sm:text-[16px]">
