@@ -3,6 +3,7 @@ import calculateFileSize from "@/lib/calculateFileSize";
 import { FileUploadFunctionType, UploadTableItemType } from "@/types/type";
 import axiosInstance from "./instance";
 import axios from "axios";
+import { size } from "zod";
 
 const formatTime = (time: number | undefined) => {
   if (!time) {
@@ -49,12 +50,14 @@ const handleFileUploading = async ({
   setFiles,
 }: FileUploadFunctionType) => {
   if (!files) return;
+  const filesCount = files.length;
   Array.from(files).forEach(async (file) => {
     try {
       const controller = new AbortController();
       const formData = new FormData();
       const id = crypto.randomUUID();
       const fileSize = calculateFileSize(file?.size);
+      const fileType = file?.name.split(".").at(-1) || "Unknown";
 
       if (fileSize > 10) {
         showErrorToast("File size must not exceed 10 MB.");
@@ -65,7 +68,7 @@ const handleFileUploading = async ({
         controller: controller,
         id: id,
         name: file?.name,
-        type: file?.name.split(".").at(-1) || "Unknown",
+        type: fileType,
         progress: 0,
         speed: "max",
         timeLeft: "12 s left",
@@ -114,7 +117,16 @@ const handleFileUploading = async ({
           }
         },
       });
-      console.log(res);
+      console.log(res.status);
+      if (res.status === 204) {
+        const res = await axiosInstance.post("/api/upload/file", {
+          name: file.name,
+          type: fileType,
+          size: fileSize,
+          filesCount,
+        });
+        console.log(res);
+      }
     } catch (error) {}
   });
 };

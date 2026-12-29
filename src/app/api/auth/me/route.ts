@@ -7,9 +7,9 @@ export async function GET() {
     const pool = await connectToDataBase();
 
     const cookie = await cookies();
-    const test = cookie.get("auth-token");
-    if (!test?.value) return Response.json({ message: "TOKEN_NOT_FOUND" });
-    const userUUID = verifyToken(test?.value);
+    const token = cookie.get("auth-token");
+    if (!token?.value) return Response.json({ message: "TOKEN_NOT_FOUND" });
+    const userUUID = verifyToken(token?.value);
 
     const userData = await pool.query(
       `SELECT "fullName" , email , imageurl ,subscription FROM users

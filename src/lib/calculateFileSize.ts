@@ -1,4 +1,4 @@
 const calculateFileSize = (size: number) => {
-  return Math.floor(size / (1024 * 1024));
+  return +(size / (1024 * 1024)).toFixed(2);
 };
 export default calculateFileSize;

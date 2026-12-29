@@ -53,7 +53,7 @@ function UploadTableItem({
               {type.toLocaleUpperCase()}
             </span>
           </div>
-          <p className=" font-semibold max-2xl:text-sm max-sm:text-xs truncate max-2xl:w-35 max-xl:w-20 max-md:w-25 max-sm:w-32">
+          <p className=" font-semibold max-2xl:text-sm max-sm:text-xs truncate pr-6 max-2xl:w-35 max-xl:w-20 max-md:w-25 max-sm:w-32">
             {name}
           </p>
         </div>

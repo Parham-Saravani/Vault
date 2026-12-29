@@ -1,3 +1,4 @@
+import { RequestCookie } from "next/dist/compiled/@edge-runtime/cookies";
 import { Dispatch, ReactNode, SetStateAction } from "react";
 
 export type MenuItem = {
@@ -110,4 +111,16 @@ export type UploadTableItemComopnentProps = {
 export type FileUploadFunctionType = {
   files: FileList | null;
   setFiles: Dispatch<SetStateAction<UploadTableItemType[]>>;
+};
+
+export type createUserFileEndpointType = {
+  size: string;
+  token: string;
+  type: string;
+  name: string;
+};
+export type UpdateUserStorageType = {
+  size: string;
+  token: string;
+  filesCount: number;
 };

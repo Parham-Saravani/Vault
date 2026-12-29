@@ -32,7 +32,6 @@ function FilesTableItem({
   const shortDate = date.toLocaleDateString("en-US", { month: "long" });
   const day = date.toLocaleDateString("en-US", { day: "2-digit" });
   const fileOwner = userData?.fullName === owner ? "You" : owner;
-
   return (
     <tr className="border-t rounded-xl border-border">
       <td>
