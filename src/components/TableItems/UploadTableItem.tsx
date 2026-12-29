@@ -36,22 +36,22 @@ function UploadTableItem({
               style={{ width: progress + "%" }}
             ></div>
           </div>
-          <p className="text-sm">{progress + "%"}</p>
+          <p className="text-[13px]">{progress + "%"}</p>
         </div>
       </td>
-      <td className="text-text-mute font-medium text-sm max-sm:hidden">
+      <td className="text-text-mute font-medium text-[13px] max-sm:hidden">
         {speed}
       </td>
-      <td className="text-text-mute text-sm font-medium max-md:hidden">
+      <td className="text-text-mute text-[13px] font-medium max-md:hidden">
         {timeLeft}
       </td>
       <td className="text-text-mute text-sm font-medium">
         <div className="flex gap-1.5">
           <button className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300">
-            <Pause className="size-5 max-sm:size-4" />
+            <Pause className="size-4 max-sm:size-4" />
           </button>
           <button className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300">
-            <X className="size-5 max-sm:size-4" />
+            <X className="size-4 max-sm:size-4" />
           </button>
         </div>
       </td>
