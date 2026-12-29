@@ -59,6 +59,12 @@ const handleFileUploading = async ({
 
           return findFile;
         });
+        if (progress.loaded === progress.total) {
+          setFiles((prev) => {
+            const filteredFiles = prev.filter((item) => item.id !== id);
+            return filteredFiles;
+          });
+        }
       },
     });
     console.log(res);

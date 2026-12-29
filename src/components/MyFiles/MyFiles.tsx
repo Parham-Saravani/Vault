@@ -1,25 +1,16 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import MainSection from "../MainSection";
 import UploadTableItem from "../TableItems/UploadTableItem";
 import { UploadTableItemType } from "@/types/type";
 import Upload from "@/components/Upload";
 import PageHeader from "../PageHeader";
 import EmptyUploadQueue from "../EmptyState/EmptyUploadQueue";
+import { AnimatePresence } from "motion/react";
 
 function MyFiles() {
-  const [files, setFiles] = useState<UploadTableItemType[]>([
-    {
-      id: "213131",
-      type: "string",
-      name: "string",
-      progress: 21,
-      speed: "string",
-      timeLeft: "string",
-    },
-  ]);
+  const [files, setFiles] = useState<UploadTableItemType[]>([]);
 
- 
   return (
     <>
       <PageHeader
@@ -57,11 +48,12 @@ function MyFiles() {
                   </th>
                 </tr>
               </thead>
-
               <tbody className="w-full">
-                {files.map((item: UploadTableItemType) => (
-                  <UploadTableItem key={item.id} {...item} />
-                ))}
+                <AnimatePresence>
+                  {files.map((item: UploadTableItemType) => (
+                    <UploadTableItem key={item.id} {...item} />
+                  ))}
+                </AnimatePresence>
               </tbody>
             </table>
           ) : (

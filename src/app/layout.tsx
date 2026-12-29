@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "500", "600"],
+  weight: ["300", "500", "600", "700"],
   variable: "--font-inter",
 });
 

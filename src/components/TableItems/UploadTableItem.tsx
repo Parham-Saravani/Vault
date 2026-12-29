@@ -1,6 +1,7 @@
 import { UploadTableItemType } from "@/types/type";
 import { fileColors } from "@/lib/constants";
 import { Pause, X } from "lucide-react";
+import { motion, scale } from "motion/react";
 
 function UploadTableItem({
   type,
@@ -12,7 +13,32 @@ function UploadTableItem({
   const color = fileColors[type];
 
   return (
-    <tr className="border-t rounded-xl border-border">
+    <motion.tr
+      initial={{
+        opacity: 0,
+        y: 12,
+        filter: "blur(4px)",
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+      }}
+      exit={{
+        opacity: 0,
+        x: 24,
+        filter: "blur(4px)",
+        transition: {
+          duration: 0.2,
+          ease: "easeIn",
+        },
+      }}
+      transition={{
+        duration: 0.35,
+        ease: "easeOut",
+      }}
+      className="border-t rounded-xl border-border"
+    >
       <td>
         <div className="flex items-center pl-4 gap-4 py-3">
           <div className="min-w-10">
@@ -47,15 +73,21 @@ function UploadTableItem({
       </td>
       <td className="text-text-mute text-sm font-medium">
         <div className="flex gap-1.5">
-          <button className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300">
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
+          >
             <Pause className="size-5 max-sm:size-4" />
-          </button>
-          <button className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300">
+          </motion.button>
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
+          >
             <X className="size-5 max-sm:size-4" />
-          </button>
+          </motion.button>
         </div>
       </td>
-    </tr>
+    </motion.tr>
   );
 }
 
