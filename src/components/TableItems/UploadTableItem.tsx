@@ -1,5 +1,6 @@
 import { UploadTableItemType } from "@/types/type";
 import { fileColors } from "@/lib/constants";
+import { Pause, X } from "lucide-react";
 
 function UploadTableItem({
   type,
@@ -14,13 +15,17 @@ function UploadTableItem({
     <tr className="border-t rounded-xl border-border">
       <td>
         <div className="flex items-center pl-4 gap-4 py-3">
-          <span
-            className="text-surface text-[11px] rounded-xl w-10 h-10 flex justify-center items-center"
-            style={{ backgroundColor: color || "#64748B" }}
-          >
-            {type.toLocaleUpperCase()}
-          </span>
-          <p className=" font-semibold max-sm:text-sm">{name}</p>
+          <div className="min-w-10">
+            <span
+              className="text-surface text-[9px] rounded-xl max-sm:w-8 max-sm:h-8 w-10 h-10 max-lg:w-9 max-lg:h-9 flex justify-center max-sm:text-[8px] max-sm:px-2 items-center"
+              style={{ backgroundColor: color || "#64748B" }}
+            >
+              {type.toLocaleUpperCase()}
+            </span>
+          </div>
+          <p className=" font-semibold max-2xl:text-sm max-sm:text-xs truncate max-2xl:w-35 max-xl:w-20 max-md:w-25 max-sm:w-32">
+            {name}
+          </p>
         </div>
       </td>
       <td className="text-text-mute font-medium max-md:text-sm max-w-0 pr-13">
@@ -37,7 +42,19 @@ function UploadTableItem({
       <td className="text-text-mute font-medium text-sm max-sm:hidden">
         {speed}
       </td>
-      <td className="text-text-mute text-sm font-medium">{timeLeft}</td>
+      <td className="text-text-mute text-sm font-medium max-md:hidden">
+        {timeLeft}
+      </td>
+      <td className="text-text-mute text-sm font-medium">
+        <div className="flex gap-1.5">
+          <button className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300">
+            <Pause className="size-5 max-sm:size-4" />
+          </button>
+          <button className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300">
+            <X className="size-5 max-sm:size-4" />
+          </button>
+        </div>
+      </td>
     </tr>
   );
 }

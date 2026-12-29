@@ -102,3 +102,8 @@ export type UploadTableItemType = {
   speed: string;
   timeLeft: string;
 };
+
+export type FileUploadFunctionType = {
+  files: FileList | null;
+  setFiles: Dispatch<SetStateAction<UploadTableItemType[]>>;
+};

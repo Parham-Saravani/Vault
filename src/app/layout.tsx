@@ -2,6 +2,7 @@ import "./globals.css";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { Metadata } from "next";
 import { LayoutProp } from "@/types/type";
+import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProp) {
         className={`flex h-screen overflow-hidden ${inter.variable} ${gortesk.variable}`}
       >
         {children}
+        <Toaster position="top-right" expand/>
       </body>
     </html>
   );
