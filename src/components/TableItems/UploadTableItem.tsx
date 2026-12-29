@@ -1,15 +1,19 @@
-import { UploadTableItemType } from "@/types/type";
+import { UploadTableItemComopnentProps } from "@/types/type";
 import { fileColors } from "@/lib/constants";
 import { Pause, X } from "lucide-react";
-import { motion, scale } from "motion/react";
+import { motion } from "motion/react";
+import showSuccessToast from "../CustomeToast/showSuccessToast";
 
 function UploadTableItem({
+  removeFile,
   type,
   name,
   progress,
+  controller,
+  id,
   speed,
   timeLeft,
-}: UploadTableItemType) {
+}: UploadTableItemComopnentProps) {
   const color = fileColors[type];
 
   return (
@@ -80,6 +84,11 @@ function UploadTableItem({
             <Pause className="size-5 max-sm:size-4" />
           </motion.button>
           <motion.button
+            onClick={() => {
+              controller.abort();
+              showSuccessToast("Upload canceled successfully.");
+              removeFile(id);
+            }}
             whileTap={{ scale: 0.9 }}
             className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
           >

@@ -11,6 +11,11 @@ import { AnimatePresence } from "motion/react";
 function MyFiles() {
   const [files, setFiles] = useState<UploadTableItemType[]>([]);
 
+  const removeFile = (id: string) => {
+    const filterFiles = files.filter((item) => item.id !== id);
+    setFiles(filterFiles);
+  };
+
   return (
     <>
       <PageHeader
@@ -50,9 +55,15 @@ function MyFiles() {
               </thead>
               <tbody className="w-full">
                 <AnimatePresence>
-                  {files.map((item: UploadTableItemType) => (
-                    <UploadTableItem key={item.id} {...item} />
-                  ))}
+                  {files.map((item: UploadTableItemType) => {
+                    return (
+                      <UploadTableItem
+                        removeFile={removeFile}
+                        key={item.id}
+                        {...item}
+                      />
+                    );
+                  })}
                 </AnimatePresence>
               </tbody>
             </table>

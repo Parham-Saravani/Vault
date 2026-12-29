@@ -101,7 +101,11 @@ export type UploadTableItemType = {
   progress: number;
   speed: string;
   timeLeft: string;
+  controller: AbortController;
 };
+export type UploadTableItemComopnentProps = {
+  removeFile: (id: string) => void;
+} & UploadTableItemType;
 
 export type FileUploadFunctionType = {
   files: FileList | null;
