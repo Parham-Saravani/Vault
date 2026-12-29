@@ -1,49 +1,10 @@
 import showErrorToast from "@/components/CustomeToast/showErrorToast";
-import calculateFileSize from "@/lib/calculateFileSize";
+import calculateFileSize from "@/lib/bytesToMegabytes";
 import { FileUploadFunctionType, UploadTableItemType } from "@/types/type";
 import axiosInstance from "./instance";
 import axios from "axios";
-import { size } from "zod";
-
-const formatTime = (time: number | undefined) => {
-  if (!time) {
-    return "calculating...";
-  }
-
-  const hours = Math.floor(time / 3600);
-  const minutes = Math.floor((time % 3600) / 60);
-  const seconds = Math.floor(time % 60);
-
-  if (hours > 0) {
-    return `${hours}h ${minutes}m left`;
-  }
-
-  if (minutes > 0) {
-    return `${minutes}m ${seconds}s left`;
-  }
-
-  return `${seconds}s left`;
-};
-
-const calculateRate = (rate: number | undefined) => {
-  if (!rate) {
-    return "calculating...";
-  }
-  const rateFloor = Math.floor(rate);
-  const kb = rateFloor / 1024;
-  const mb = rateFloor / (1024 * 1024);
-  const gb = rateFloor / (1024 * 1024 * 1024);
-
-  if (mb >= 1000) {
-    return `${gb.toFixed(2)} GB/s`;
-  }
-
-  if (mb >= 1) {
-    return `${mb.toFixed(2)} MB/s`;
-  }
-
-  return `${kb.toFixed(2)} KB/s`;
-};
+import calculateRate from "@/lib/calculateRate";
+import formatTime from "@/lib/formatTime";
 
 const handleFileUploading = async ({
   files,
@@ -51,6 +12,9 @@ const handleFileUploading = async ({
 }: FileUploadFunctionType) => {
   if (!files) return;
   const filesCount = files.length;
+  console.log(files);
+  console.log(files.length);
+
   Array.from(files).forEach(async (file) => {
     try {
       const controller = new AbortController();

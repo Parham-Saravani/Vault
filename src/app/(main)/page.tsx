@@ -9,10 +9,12 @@ import { takeLatestFilesQuery, userStorageDataQuery } from "@/lib/query";
 import { connection } from "next/server";
 import { FilesTableItemProps } from "@/types/type";
 import EmptyRecentFiles from "@/components/EmptyState/EmptyRecentFiles";
+import calculateSize from "@/lib/calculateFileSize";
 
 export const metadata: Metadata = {
   title: "Home",
 };
+
 
 function Button() {
   return (
@@ -31,18 +33,18 @@ export default async function Home() {
   const cookie = await cookies();
   const token = cookie.get("auth-token")?.value;
   console.log(token);
-  
+
   if (!token) {
     throw new Error("Token not found");
   }
   const userStorageData = await userStorageDataQuery(token);
   const latestFiles = await takeLatestFilesQuery(token);
-
+  const totalStorageUsed = calculateSize(userStorageData.storage_used);
   const mainPageStats = [
     {
       title: "Storage used",
       description: `of ${userStorageData.total_storage} MB`,
-      value: userStorageData.storage_used,
+      value: totalStorageUsed,
     },
     {
       title: "Total files",

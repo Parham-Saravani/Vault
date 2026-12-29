@@ -1,5 +1,6 @@
 "use client";
 
+import calculateSize from "@/lib/calculateFileSize";
 import { fileColors } from "@/lib/constants";
 import useUserData from "@/stores/useUserData";
 import { FilesTableItemProps } from "@/types/type";
@@ -32,6 +33,7 @@ function FilesTableItem({
   const shortDate = date.toLocaleDateString("en-US", { month: "long" });
   const day = date.toLocaleDateString("en-US", { day: "2-digit" });
   const fileOwner = userData?.fullName === owner ? "You" : owner;
+  
   return (
     <tr className="border-t rounded-xl border-border">
       <td>
@@ -46,12 +48,12 @@ function FilesTableItem({
         </div>
       </td>
       <td className="text-text-mute font-medium max-md:text-sm max-w-0">
-        {owner}
+        {fileOwner}
       </td>
       <td className="text-text-mute font-medium max-md:text-sm max-sm:hidden">
         {months[shortDate] + " " + day}
       </td>
-      <td className="text-text-mute font-medium max-md:text-sm">{size}</td>
+      <td className="text-text-mute font-medium max-md:text-sm">{calculateSize(size)}</td>
     </tr>
   );
 }
