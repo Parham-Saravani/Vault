@@ -13,14 +13,38 @@ export const registerNewUser = async ({
   email,
   hashedPassword,
 }: CreateUserQueryData) => {
-  const pool = await connectToDataBase();
-  const { rows } = await pool.query(
-    `INSERT INTO users("fullName", email , password)
+  try {
+    const pool = await connectToDataBase();
+    const { rows } = await pool.query(
+      `INSERT INTO users("fullName", email , password)
           VALUES($1, $2, $3)
           RETURNING id, email, "fullName", imageurl`,
-    [fullName, email, hashedPassword],
-  );
-  return rows[0];
+      [fullName, email, hashedPassword],
+    );
+    return rows[0];
+  } catch (error) {
+    throw new Error("Something happend");
+  }
+};
+
+export const takeUserData = async (email: string) => {
+  try {
+    const pool = await connectToDataBase();
+    const data = await pool.query(
+      `
+      SELECT email , id ,password FROM users
+        WHERE email = $1`,
+      [email],
+    );
+    const userData = data.rows[0];
+    if (userData) {
+      return userData;
+    } else {
+      return "USER_NOT_FOUND";
+    }
+  } catch (error) {
+    throw new Error("Something happend");
+  }
 };
 
 export const createUserStorage = async (id: string) => {
@@ -102,7 +126,11 @@ export const createUserFile = async (data: createUserFileEndpointType) => {
   }
 };
 
-export const updateUserStorage = async ({ token, size, filesCount }: UpdateUserStorageType) => {
+export const updateUserStorage = async ({
+  token,
+  size,
+  filesCount,
+}: UpdateUserStorageType) => {
   try {
     const pool = await connectToDataBase();
     const userID = verifyToken(token);
