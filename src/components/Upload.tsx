@@ -41,7 +41,7 @@ function Upload({
         event.preventDefault();
         handleFileUploading({ files: event.dataTransfer.files, setFiles });
       }}
-      className={`font-inter mt-6 space-y-3 flex justify-center items-center flex-col w-full h-75 max-sm:h-65 bg-[#EDF6F3] rounded-xl px-6 border-2 border-dashed ${isDragged ? "border-teal-primary bg-teal-tint" : "border-teal-primary/50"} transition-all duration-300`}
+      className={`z-10font-inter mt-6 space-y-3 flex justify-center items-center flex-col w-full h-75 max-sm:h-65 bg-[#EDF6F3] rounded-xl px-6 border-2 border-dashed ${isDragged ? "border-teal-primary bg-teal-tint" : "border-teal-primary/50"} transition-all duration-300`}
     >
       <UploadCloud className="bg-Ink text-brass-accent rounded-xl px-3 py-3 max-sm:py-2 max-sm:px-2 w-15 h-15 max-sm:size-10 size-15" />
       <h3 className="font-gortesk font-bold text-lg max-sm:text-[16px]">
