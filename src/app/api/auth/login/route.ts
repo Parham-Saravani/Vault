@@ -5,6 +5,8 @@ import bcrypt from "bcrypt";
 
 export async function POST(request: Request) {
   const { email, password } = await request.json();
+  console.log(email);
+  
   const isDataValid = loginValidator.safeParse({ email, password });
   if (isDataValid.success) {
     const userData = await takeUserData(email);

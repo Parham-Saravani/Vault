@@ -20,7 +20,7 @@ export async function POST(request: Request) {
       }
     }
     console.log(name, type, size);
-  } catch (error) {
+  } catch {
     return Response.json(JSON.stringify({ message: "TRY_AGAIN" }), {
       status: 400,
     });

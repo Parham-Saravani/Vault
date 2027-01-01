@@ -20,7 +20,7 @@ function Button() {
   return (
     <Link
       className="text-surface active:scale-95 transition-all duration-300 bg-teal-primary font-inter font-semibold max-md:text-sm px-4.5 py-2.75 rounded-xl hover:bg-teal-hover"
-      href={"/files"}
+      href={"/upload"}
     >
       Uplaod file
     </Link>
@@ -37,28 +37,32 @@ export default async function Home() {
     throw new Error("Token not found");
   }
   const userStorageData = await userStorageDataQuery(token);
+  console.log(userStorageData);
+  
   const latestFiles = await takeLatestFilesQuery(token);
-  const totalStorageUsed = calculateSize(userStorageData.storage_used);
+  console.log(latestFiles);
+  
+  const totalStorageUsed = calculateSize(userStorageData.storageData.storage_used);
   const mainPageStats = [
     {
       title: "Storage used",
-      description: `of ${userStorageData.total_storage} MB`,
+      description: `of ${userStorageData.storageData.total_storage} MB`,
       value: totalStorageUsed,
     },
     {
       title: "Total files",
-      description: "+0 this week",
-      value: userStorageData.files_count,
+      description: `+${userStorageData.storageData.files_count} this week`,
+      value: userStorageData.storageData.files_count,
     },
     {
       title: "Shared items",
       description: "with 0 people",
-      value: userStorageData.shared_files,
+      value: userStorageData.storageData.shared_files,
     },
     {
       title: "Uploads today",
-      description: "+0 files uploaded today",
-      value: 0,
+      description: `+${userStorageData.filesUploadedToday} files uploaded today`,
+      value: userStorageData.filesUploadedToday,
     },
   ];
 

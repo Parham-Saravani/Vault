@@ -33,27 +33,31 @@ function FilesTableItem({
   const shortDate = date.toLocaleDateString("en-US", { month: "long" });
   const day = date.toLocaleDateString("en-US", { day: "2-digit" });
   const fileOwner = userData?.fullName === owner ? "You" : owner;
-  
+
   return (
     <tr className="border-t rounded-xl border-border">
       <td>
         <div className="flex items-center pl-4 gap-4 py-3">
           <span
-            className="text-surface text-[11px] rounded-xl w-10 h-10 flex justify-center items-center"
-            style={{ backgroundColor: color || '#64748B' }}
+            className="text-surface text-[7.5px] rounded-xl min-w-9 min-h-9 max-sm:min-w-8 max-sm:min-h-8 flex justify-center items-center"
+            style={{ backgroundColor: color || "#64748B" }}
           >
             {type.toLocaleUpperCase()}
           </span>
-          <p className=" font-semibold max-sm:text-sm">{name}</p>
+          <p className="font-semibold text-sm max-lg:text-[12px] max-lg:pr-20 truncate max-xl:pr-10 max-sm:text-sm">
+            {name}
+          </p>
         </div>
       </td>
-      <td className="text-text-mute font-medium max-md:text-sm max-w-0">
+      <td className="text-text-mute text-xs font-medium  max-w-0">
         {fileOwner}
       </td>
-      <td className="text-text-mute font-medium max-md:text-sm max-sm:hidden">
+      <td className="text-text-mute text-xs font-medium  max-sm:hidden">
         {months[shortDate] + " " + day}
       </td>
-      <td className="text-text-mute font-medium max-md:text-sm">{calculateSize(size)}</td>
+      <td className="text-text-mute text-xs font-medium">
+        {calculateSize(size)}
+      </td>
     </tr>
   );
 }

@@ -9,9 +9,9 @@ const menuBtns: MenuItem[] = [
     href: "/",
   },
   {
-    icon: "Folder",
-    title: "My Files",
-    href: "/files",
+    icon: "CloudUpload",
+    title: "Upload",
+    href: "/upload",
   },
   // {
   //   icon: "Users",

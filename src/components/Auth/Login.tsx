@@ -109,14 +109,16 @@ function Login() {
         ))}
       </div>
 
-      <Link
-        onClick={clearData}
-        href={"/forgot-password"}
-        className="mt-2 hover:underline font-inter text-[13px] gap-1 cursor-pointer text-teal-primary hover:text-teal-hover transition-colors duration-300 w-full flex justify-end"
-        replace
-      >
-        Forgot password?
-      </Link>
+      <div className="w-full flex justify-end">
+        <Link
+          onClick={clearData}
+          href={"/forgot-password"}
+          className="mt-2 hover:underline font-inter text-[13px] gap-1 cursor-pointer text-teal-primary hover:text-teal-hover transition-colors duration-300"
+          replace
+        >
+          Forgot password?
+        </Link>
+      </div>
 
       <div className="my-4 space-y-3">
         <button

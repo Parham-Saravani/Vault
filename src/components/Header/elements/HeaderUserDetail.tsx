@@ -54,15 +54,15 @@ function HeaderUserDetail() {
   if (isLoading) {
     return (
       <div className="group flex items-center gap-4 relative">
-        <div className="w-11 h-11 rounded-full bg-gray-400 animate-pulse"></div>
+        <div className="w-11 h-11 rounded-full bg-border animate-pulse"></div>
         <div>
-          <p className="max-sm:hidden bg-gray-400 animate-pulse w-20 h-4 rounded-md"></p>
-          <p className="max-sm:hidden bg-gray-400 animate-pulse w-13 h-4 rounded-md mt-1"></p>
+          <p className="max-sm:hidden bg-border animate-pulse w-20 h-4 rounded-md"></p>
+          <p className="max-sm:hidden bg-border animate-pulse w-13 h-4 rounded-md mt-1"></p>
         </div>
       </div>
     );
   }
-  
+
   return (
     <div className="group flex items-center gap-3 relative">
       <button className="w-11 h-11 bg-[#CFE5DF] cursor-pointer rounded-full flex justify-center items-center text-Ink font-inter font-bold text-sm">

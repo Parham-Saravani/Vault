@@ -1,4 +1,3 @@
-import { RequestCookie } from "next/dist/compiled/@edge-runtime/cookies";
 import { Dispatch, ReactNode, SetStateAction } from "react";
 
 export type MenuItem = {
@@ -103,6 +102,7 @@ export type UploadTableItemType = {
   speed: string;
   timeLeft: string;
   controller: AbortController;
+  uploadStatus: string;
 };
 export type UploadTableItemComopnentProps = {
   removeFile: (id: string) => void;

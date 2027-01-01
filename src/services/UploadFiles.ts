@@ -29,8 +29,9 @@ const handleFileUploading = async ({
         name: file?.name,
         type: fileType,
         progress: 0,
-        speed: "max",
-        timeLeft: "12 s left",
+        speed: "calculating...",
+        timeLeft: "calculating...",
+        uploadStatus: '',
       };
 
       setFiles((prev) => [...prev, newFile]);
@@ -43,8 +44,7 @@ const handleFileUploading = async ({
 
       for (const item in fields) {
         formData.append(item, fields[item]);
-      }
-
+      }      
       formData.append("file", file);
 
       const res = await axios.post(url, formData, {
@@ -85,7 +85,7 @@ const handleFileUploading = async ({
         });
         console.log(res);
       }
-    } catch (error) {}
+    } catch {}
   });
 };
 

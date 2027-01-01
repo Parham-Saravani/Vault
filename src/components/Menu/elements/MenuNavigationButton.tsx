@@ -3,7 +3,7 @@
 import type { MenuNavigationButtonProps } from "@/types/type";
 import {
   Clock,
-  Folder,
+  CloudUpload,
   LayoutGrid,
   LucideIcon,
   Settings,
@@ -16,7 +16,7 @@ import { usePathname } from "next/navigation";
 
 const icons: Record<string, LucideIcon> = {
   LayoutGrid: LayoutGrid,
-  Folder: Folder,
+  CloudUpload: CloudUpload,
   Users: Users,
   Clock: Clock,
   Star: Star,

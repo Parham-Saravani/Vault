@@ -64,6 +64,18 @@ export const userStorageDataQuery = async (token: string) => {
   try {
     const userID = verifyToken(token);
     const pool = await connectToDataBase();
+    const filesUploadThisWeek = await pool.query(
+      `
+      SELECT COUNT(*) FROM files
+        WHERE user_id = $1 AND created_at >= DATE_TRUNC('week', CURRENT_DATE)::DATE`,
+      [userID],
+    );
+    const filesUploadedToday = await pool.query(
+      `
+      SELECT COUNT(*) FROM files
+        WHERE user_id = $1 AND created_at = CURRENT_DATE`,
+      [userID],
+    );
     const storageDataQuery = await pool.query(
       `
       SELECT files_count , shared_files , storage_used , total_storage FROM storage
@@ -71,7 +83,11 @@ export const userStorageDataQuery = async (token: string) => {
       [userID],
     );
     const storageData: userStorageDataType = storageDataQuery.rows[0];
-    return storageData;
+    return {
+      filesUploadThisWeek: filesUploadThisWeek.rows[0].count,
+      storageData,
+      filesUploadedToday: filesUploadedToday.rows[0].count,
+    };
   } catch (error) {
     console.log(error);
 
@@ -91,7 +107,8 @@ export const takeLatestFilesQuery = async (token: string) => {
       SELECT files.id, users."fullName" AS owner , files.name, files.size, files.type , files.modified FROM files 
         JOIN users
         ON files.user_id = users.id
-        LIMIT 6`);
+        WHERE files.user_id = $1
+        `, [userID]);
 
     return latestFiles.rows;
   } catch (error) {
@@ -131,11 +148,10 @@ export const updateUserStorage = async ({
   size,
 }: UpdateUserStorageType) => {
   try {
-    
     const pool = await connectToDataBase();
     const userID = verifyToken(token);
 
-    const latestFiles = await pool.query(
+    await pool.query(
       `
       UPDATE storage
         SET files_count = files_count + $1 , storage_used = storage_used + $2

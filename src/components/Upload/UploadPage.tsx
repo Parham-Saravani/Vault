@@ -8,8 +8,19 @@ import PageHeader from "../PageHeader";
 import EmptyUploadQueue from "../EmptyState/EmptyUploadQueue";
 import { AnimatePresence } from "motion/react";
 
-function MyFiles() {
-  const [files, setFiles] = useState<UploadTableItemType[]>([]);
+function UploadPage() {
+  const [files, setFiles] = useState<UploadTableItemType[]>([
+    {
+      controller: new AbortController(),
+      id: '12',
+      name: 'presentation.pdf',
+      type: 'pdf',
+      progress: 0,
+      speed: "calculating...",
+      timeLeft: "calculating...",
+      uploadStatus: "",
+    },
+  ]);
 
   const removeFile = (id: string) => {
     const filterFiles = files.filter((item) => item.id !== id);
@@ -76,4 +87,4 @@ function MyFiles() {
   );
 }
 
-export default MyFiles;
+export default UploadPage;

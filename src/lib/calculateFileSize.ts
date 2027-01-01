@@ -13,7 +13,7 @@ const calculateSize = (size: string | number) => {
     return `${mb.toFixed(2)} MB`;
   }
 
-  return `${Math.max(kb, 0.01).toFixed(2)} KB`;
+  return kb ? `${kb.toFixed(2)} KB` : "0";
 };
 
 export default calculateSize;

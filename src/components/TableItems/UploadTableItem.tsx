@@ -12,6 +12,7 @@ function UploadTableItem({
   controller,
   id,
   speed,
+  uploadStatus,
   timeLeft,
 }: UploadTableItemComopnentProps) {
   const color = fileColors[type];
@@ -47,13 +48,13 @@ function UploadTableItem({
         <div className="flex items-center pl-4 gap-4 py-3">
           <div className="min-w-10">
             <span
-              className="text-surface text-[9px] rounded-xl max-sm:w-8 max-sm:h-8 w-10 h-10 max-lg:w-9 max-lg:h-9 flex justify-center max-sm:text-[8px] max-sm:px-2 items-center"
+              className="text-surface text-[7.5px] rounded-xl min-w-9 min-h-9 max-sm:min-w-8 max-sm:min-h-8 flex justify-center items-center"
               style={{ backgroundColor: color || "#64748B" }}
             >
               {type.toLocaleUpperCase()}
             </span>
           </div>
-          <p className=" font-semibold max-2xl:text-sm max-sm:text-xs truncate pr-6 max-2xl:w-35 max-xl:w-20 max-md:w-25 max-sm:w-32">
+          <p className="font-semibold text-[14px] max-2xl:text-sm max-sm:text-xs truncate pr-6 max-2xl:w-35 max-xl:w-20 max-md:w-25 max-sm:w-32">
             {name}
           </p>
         </div>
@@ -76,24 +77,27 @@ function UploadTableItem({
         {timeLeft}
       </td>
       <td className="text-text-mute text-sm font-medium">
-        <div className="flex gap-1.5">
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
-          >
-            <Pause className="size-5 max-sm:size-4" />
-          </motion.button>
-          <motion.button
-            onClick={() => {
-              controller.abort();
-              showSuccessToast("Upload canceled successfully.");
-              removeFile(id);
-            }}
-            whileTap={{ scale: 0.9 }}
-            className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
-          >
-            <X className="size-5 max-sm:size-4" />
-          </motion.button>
+        <div className="flex gap-2">
+          <span>{uploadStatus}</span>
+          <div className="flex gap-1.5">
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
+            >
+              <Pause className="size-5 max-sm:size-4" />
+            </motion.button>
+            <motion.button
+              onClick={() => {
+                controller.abort();
+                showSuccessToast("Upload canceled successfully.");
+                removeFile(id);
+              }}
+              whileTap={{ scale: 0.9 }}
+              className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
+            >
+              <X className="size-5 max-sm:size-4" />
+            </motion.button>
+          </div>
         </div>
       </td>
     </motion.tr>
