@@ -4,6 +4,7 @@ import calculateSize from "@/lib/calculateFileSize";
 import { fileColors } from "@/lib/constants";
 import useUserData from "@/stores/useUserData";
 import { FilesTableItemProps } from "@/types/type";
+import { motion } from "motion/react";
 
 const months: { [key: string]: string } = {
   January: "Jan",
@@ -35,7 +36,32 @@ function FilesTableItem({
   const fileOwner = userData?.fullName === owner ? "You" : owner;
 
   return (
-    <tr className="border-t rounded-xl border-border">
+    <motion.tr
+      initial={{
+        opacity: 0,
+        y: 12,
+        filter: "blur(4px)",
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+      }}
+      exit={{
+        opacity: 0,
+        x: 24,
+        filter: "blur(4px)",
+        transition: {
+          duration: 0.2,
+          ease: "easeIn",
+        },
+      }}
+      transition={{
+        duration: 0.35,
+        ease: "easeOut",
+      }}
+      className="border-t rounded-xl border-border"
+    >
       <td>
         <div className="flex items-center pl-4 gap-4 py-3">
           <span
@@ -58,7 +84,7 @@ function FilesTableItem({
       <td className="text-text-mute text-xs font-medium">
         {calculateSize(size)}
       </td>
-    </tr>
+    </motion.tr>
   );
 }
 
