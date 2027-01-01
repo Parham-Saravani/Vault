@@ -35,6 +35,7 @@ const handleFileUploading = async ({
       };
 
       setFiles((prev) => [...prev, newFile]);
+      
       const {
         data: { fields, url },
       } = await axiosInstance.post("/api/upload/getUrl", {

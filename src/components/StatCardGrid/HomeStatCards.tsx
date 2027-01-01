@@ -1,4 +1,4 @@
-import { userStorageDataQuery } from "@/lib/query";
+import { takeUserStorage, userStorageDataQuery } from "@/lib/query";
 import StatCard from "../StatCard";
 import calculateSize from "@/lib/calculateFileSize";
 import { connection } from "next/server";
@@ -8,6 +8,9 @@ async function HomeStatCards() {
   await connection();
   const cookie = await cookies();
   const token = cookie.get("auth-token")?.value;
+  const data = await takeUserStorage(token);
+  console.log(data);
+  
 
   if (!token) {
     throw new Error("Token Not-found");

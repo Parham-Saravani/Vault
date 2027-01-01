@@ -6,6 +6,7 @@ import StatCardSkeleton from "@/components/Skeletons/StatCardSkeleton";
 import HomeStatCards from "@/components/StatCardGrid/HomeStatCards";
 import HomePageMainContent from "@/components/PageMainContent/HomePageMainContent";
 import PageMainContentSkeleton from "@/components/Skeletons/PageMainContentSkeleton";
+import { takeUserStorage } from "@/lib/query";
 
 export const metadata: Metadata = {
   title: "Home",

@@ -1,12 +1,13 @@
 import { takeLatestFilesQuery } from "@/lib/query";
 import { cookies } from "next/headers";
-import React from "react";
 import MainSection from "../MainSection";
 import FilesTableItem from "../TableItems/FilesTableItem";
 import { FilesTableItemProps } from "@/types/type";
 import EmptyRecentFiles from "../EmptyState/EmptyRecentFiles";
+import { connection } from "next/server";
 
 async function HomePageMainContent() {
+  await connection();
   const cookie = await cookies();
   const token = cookie.get("auth-token");
   if (!token) {

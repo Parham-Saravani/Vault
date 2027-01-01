@@ -103,12 +103,15 @@ export const takeLatestFilesQuery = async (token: string) => {
     const pool = await connectToDataBase();
     const userID = verifyToken(token);
 
-    const latestFiles = await pool.query(`
+    const latestFiles = await pool.query(
+      `
       SELECT files.id, users."fullName" AS owner , files.name, files.size, files.type , files.modified FROM files 
         JOIN users
         ON files.user_id = users.id
         WHERE files.user_id = $1
-        `, [userID]);
+        `,
+      [userID],
+    );
 
     return latestFiles.rows;
   } catch (error) {
@@ -166,5 +169,24 @@ export const updateUserStorage = async ({
       throw new Error("Database Error => ", error);
     }
     throw new Error("Something happend");
+  }
+};
+
+export const takeUserStorage = async (token) => {
+  try {
+    const pool = await connectToDataBase();
+    const userID = verifyToken(token);
+    const storage = await pool.query(
+      `
+      SELECT total_storage , storage_used FROM storage
+        WHERE user_id = $1`,
+      [userID],
+    );
+    return {
+      total: +storage.rows[0].total_storage,
+      used: +storage.rows[0].storage_used,
+    };
+  } catch (error) {
+    throw new Error();
   }
 };
