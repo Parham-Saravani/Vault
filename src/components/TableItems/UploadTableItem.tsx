@@ -3,6 +3,9 @@ import { fileColors } from "@/lib/constants";
 import { Pause, X } from "lucide-react";
 import { motion } from "motion/react";
 import showSuccessToast from "../CustomeToast/showSuccessToast";
+import CompleteTag from "../UploadTableItemTags/CompleteTag";
+import UploadingTag from "../UploadTableItemTags/UploadingTag";
+import FailedTag from "../UploadTableItemTags/FailedTag";
 
 function UploadTableItem({
   removeFile,
@@ -46,15 +49,13 @@ function UploadTableItem({
     >
       <td>
         <div className="flex items-center pl-4 gap-4 py-3">
-          <div className="min-w-10">
-            <span
-              className="text-surface text-[7.5px] rounded-xl min-w-9 min-h-9 max-sm:min-w-8 max-sm:min-h-8 flex justify-center items-center"
-              style={{ backgroundColor: color || "#64748B" }}
-            >
-              {type.toLocaleUpperCase()}
-            </span>
-          </div>
-          <p className="font-semibold text-[14px] max-2xl:text-sm max-sm:text-xs truncate pr-6 max-2xl:w-35 max-xl:w-20 max-md:w-25 max-sm:w-32">
+          <span
+            className="text-surface text-[7.5px] rounded-xl min-w-9 min-h-9 max-sm:min-w-8 max-sm:min-h-8 flex justify-center items-center"
+            style={{ backgroundColor: color || "#64748B" }}
+          >
+            {type.toLocaleUpperCase()}
+          </span>
+          <p className="font-semibold text-sm max-lg:text-[12px] max-lg:pr-20 truncate max-xl:pr-10 max-sm:text-sm">
             {name}
           </p>
         </div>
@@ -70,21 +71,29 @@ function UploadTableItem({
           <p className="text-sm">{progress + "%"}</p>
         </div>
       </td>
-      <td className="text-text-mute font-medium text-sm max-sm:hidden">
+      <td className="text-text-mute font-medium text-xs max-sm:hidden">
         {speed}
       </td>
-      <td className="text-text-mute text-sm font-medium max-md:hidden">
+      <td className="text-text-mute text-xs font-medium max-md:hidden">
         {timeLeft}
       </td>
       <td className="text-text-mute text-sm font-medium">
-        <div className="flex gap-2">
-          <span>{uploadStatus}</span>
+        <div className="flex gap-2 items-center">
+          <div className="max-xl:hidden">
+            {uploadStatus === "complete" ? (
+              <CompleteTag />
+            ) : uploadStatus === "upload" ? (
+              <UploadingTag />
+            ) : (
+              <FailedTag />
+            )}
+          </div>
           <div className="flex gap-1.5">
             <motion.button
               whileTap={{ scale: 0.9 }}
               className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
             >
-              <Pause className="size-5 max-sm:size-4" />
+              <Pause className="size-4" />
             </motion.button>
             <motion.button
               onClick={() => {
@@ -95,7 +104,7 @@ function UploadTableItem({
               whileTap={{ scale: 0.9 }}
               className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
             >
-              <X className="size-5 max-sm:size-4" />
+              <X className="size-4" />
             </motion.button>
           </div>
         </div>

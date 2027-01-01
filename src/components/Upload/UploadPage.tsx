@@ -9,18 +9,7 @@ import EmptyUploadQueue from "../EmptyState/EmptyUploadQueue";
 import { AnimatePresence } from "motion/react";
 
 function UploadPage() {
-  const [files, setFiles] = useState<UploadTableItemType[]>([
-    {
-      controller: new AbortController(),
-      id: '12',
-      name: 'presentation.pdf',
-      type: 'pdf',
-      progress: 0,
-      speed: "calculating...",
-      timeLeft: "calculating...",
-      uploadStatus: "",
-    },
-  ]);
+  const [files, setFiles] = useState<UploadTableItemType[]>([]);
 
   const removeFile = (id: string) => {
     const filterFiles = files.filter((item) => item.id !== id);

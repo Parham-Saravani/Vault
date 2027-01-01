@@ -31,7 +31,7 @@ const handleFileUploading = async ({
         progress: 0,
         speed: "calculating...",
         timeLeft: "calculating...",
-        uploadStatus: '',
+        uploadStatus: "upload",
       };
 
       setFiles((prev) => [...prev, newFile]);
@@ -44,7 +44,7 @@ const handleFileUploading = async ({
 
       for (const item in fields) {
         formData.append(item, fields[item]);
-      }      
+      }
       formData.append("file", file);
 
       const res = await axios.post(url, formData, {
@@ -68,22 +68,29 @@ const handleFileUploading = async ({
 
             return findFile;
           });
-          if (progress.loaded === progress.total) {
-            setFiles((prev) => {
-              const filteredFiles = prev.filter((item) => item.id !== id);
-              return filteredFiles;
-            });
-          }
         },
       });
       console.log(res.status);
       if (res.status === 204) {
-        const res = await axiosInstance.post("/api/upload/file", {
+        const creatingFileRes = await axiosInstance.post("/api/upload/file", {
           name: file.name,
           type: fileType,
           size: file.size,
         });
-        console.log(res);
+        console.log(creatingFileRes);
+
+        if (creatingFileRes.status === 201) {
+          setFiles((prev) => {
+            const filterItmes = prev.map((item) => {
+              return item.id === id
+                ? { ...item, uploadStatus: "complete" }
+                : item;
+            });
+            console.log(filterItmes);
+            
+            return filterItmes;
+          });
+        }
       }
     } catch {}
   });

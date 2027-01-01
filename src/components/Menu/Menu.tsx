@@ -44,7 +44,7 @@ function Menu() {
   return (
     <div className="z-50 flex flex-col items-center bg-Ink h-full w-68.75 px-4 py-6 max-md:hidden max-lg:w-18">
       <div className="flex items-center gap-2 mb-8 w-full">
-        <Image src={"/app-icon.svg"} width={40} height={40} alt={'app logo'}/>
+        <Image src={"/app-icon.svg"} width={40} height={40} alt={"app logo"} />
         <h3 className="font-gortesk font-bold text-surface max-lg:hidden text-[22px]">
           Vault
         </h3>
