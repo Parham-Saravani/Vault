@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import MainSection from "../MainSection";
 import UploadTableItem from "../TableItems/UploadTableItem";
 import { UploadTableItemType } from "@/types/type";
@@ -11,6 +12,10 @@ import { AnimatePresence } from "motion/react";
 function UploadPage() {
   const [files, setFiles] = useState<UploadTableItemType[]>([]);
 
+  useEffect(() => {
+    return () => setFiles([]);
+  }, []);
+  
   const removeFile = (id: string) => {
     const filterFiles = files.filter((item) => item.id !== id);
     setFiles(filterFiles);

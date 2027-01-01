@@ -88,7 +88,9 @@ function UploadTableItem({
               <FailedTag />
             )}
           </div>
-          <div className="flex gap-1.5">
+          <div
+            className={`flex gap-1.5 ${uploadStatus === "complete" ? "hidden" : ""}`}
+          >
             <motion.button
               whileTap={{ scale: 0.9 }}
               className="rounded-lg bg-surface border border-border p-1.25 cursor-pointer hover:bg-teal-tint transition-colors duration-300"
