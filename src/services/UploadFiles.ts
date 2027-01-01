@@ -5,7 +5,6 @@ import axiosInstance from "./instance";
 import axios from "axios";
 import calculateRate from "@/lib/calculateRate";
 import formatTime from "@/lib/formatTime";
-import { q } from "motion/react-client";
 
 const handleFileUploading = async ({
   files,

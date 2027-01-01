@@ -1,7 +1,10 @@
 import useUserData from "@/stores/useUserData";
+import axios from "axios";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 function DropDown() {
+  const router = useRouter();
   const userData = useUserData((state) => state.userData);
 
   return (
@@ -51,7 +54,18 @@ function DropDown() {
       </li>
 
       <li className="my-1 border-t border-border pt-1">
-        <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-500 transition-colors duration-300 hover:bg-[#FBEAE8] cursor-pointer">
+        <button
+          onClick={async () => {
+            try {
+              const res = await axios.post("/api/auth/logout");
+              if (res.data === "LOGOUT_SUCCESSFUL") {
+                router.replace("/login");
+              }
+            } catch (error) {
+            }
+          }}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-500 transition-colors duration-300 hover:bg-[#FBEAE8] cursor-pointer"
+        >
           Sign out
         </button>
       </li>
