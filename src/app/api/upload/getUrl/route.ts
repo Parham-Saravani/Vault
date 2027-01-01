@@ -2,14 +2,14 @@ import { takeUserStorage } from "@/lib/query";
 import { S3Client } from "@aws-sdk/client-s3";
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
 import { NextRequest } from "next/server";
-import { DatabaseError } from "pg";
 
 export async function POST(request: NextRequest) {
   try {
     const token = request.cookies.get("auth-token");
     if (!token) return Response.json("Token Not-found", { status: 401 });
-    const { total, used } = await takeUserStorage(token);
-    if (used >= total) return Response.json("No more storage");
+    const { total, used } = await takeUserStorage(token.value);
+    if (used >= total)
+      return Response.json({ message: "STORAGE_LIMIT_EXCEED" });
     const { fileName } = await request.json();
     const s3 = new S3Client({
       region: process.env.S3_REGION!,
@@ -26,8 +26,6 @@ export async function POST(request: NextRequest) {
     });
     return Response.json({ url, fields });
   } catch (error) {
-    if (error instanceof DatabaseError) {
-      return Response.json("Something happend");
-    }
+    return Response.json("Something happend");
   }
 }

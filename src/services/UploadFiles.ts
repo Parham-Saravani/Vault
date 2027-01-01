@@ -5,6 +5,7 @@ import axiosInstance from "./instance";
 import axios from "axios";
 import calculateRate from "@/lib/calculateRate";
 import formatTime from "@/lib/formatTime";
+import { q } from "motion/react-client";
 
 const handleFileUploading = async ({
   files,
@@ -35,14 +36,17 @@ const handleFileUploading = async ({
       };
 
       setFiles((prev) => [...prev, newFile]);
-      
+
       const {
-        data: { fields, url },
+        data: { fields, url, message },
       } = await axiosInstance.post("/api/upload/getUrl", {
         controller: controller.signal,
         fileName: file.name,
       });
-
+      if (message === "STORAGE_LIMIT_EXCEED") {
+        showErrorToast("You've reached your storage limit");
+        return;
+      }
       for (const item in fields) {
         formData.append(item, fields[item]);
       }
@@ -84,11 +88,16 @@ const handleFileUploading = async ({
           setFiles((prev) => {
             const filterItmes = prev.map((item) => {
               return item.id === id
-                ? { ...item, uploadStatus: "complete" }
+                ? {
+                    ...item,
+                    uploadStatus: "complete",
+                    speed: "Completed",
+                    timeLeft: "—",
+                  }
                 : item;
             });
             console.log(filterItmes);
-            
+
             return filterItmes;
           });
         }

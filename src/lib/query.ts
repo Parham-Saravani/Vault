@@ -172,7 +172,7 @@ export const updateUserStorage = async ({
   }
 };
 
-export const takeUserStorage = async (token) => {
+export const takeUserStorage = async (token: string) => {
   try {
     const pool = await connectToDataBase();
     const userID = verifyToken(token);
