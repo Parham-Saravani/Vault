@@ -1,22 +1,22 @@
-import MainSection from "@/components/MainSection";
-import PageHeader from "@/components/PageHeader";
-import StatCardSkeleton from "@/components/Skeletons/StatCardSkeleton";
-import TableItemSkeleton from "@/components/Skeletons/TableItemSkeleton";
+import { takeLatestFilesQuery } from "@/lib/query";
+import { cookies } from "next/headers";
+import React from "react";
+import MainSection from "../MainSection";
+import FilesTableItem from "../TableItems/FilesTableItem";
+import { FilesTableItemProps } from "@/types/type";
+import EmptyRecentFiles from "../EmptyState/EmptyRecentFiles";
 
-function Loading() {
+async function HomePageMainContent() {
+  const cookie = await cookies();
+  const token = cookie.get("auth-token");
+  if (!token) {
+    throw new Error("Token Not-found");
+  }
+  const latestFiles = await takeLatestFilesQuery(token.value);
   return (
-    <>
-      <PageHeader title="Overview" description="Your workspace at a glance">
-        <div className="bg-border animate-pulse rounded-xl w-30 h-12 font-inter font-semibold "></div>
-      </PageHeader>
-      <div className="grid grid-cols-4 max-lg:grid-cols-2 mt-6 max-lg:gap-2 gap-3">
-        {Array.from({ length: 4 }).map((item, index) => (
-          <StatCardSkeleton key={index} />
-        ))}
-      </div>
-
-      <MainSection title="Recent activity">
-        <div>
+    <MainSection title="Recent activity">
+      <div>
+        {latestFiles.length ? (
           <table className="w-full table-fixed font-inter ">
             <colgroup>
               <col className="w-[55%]" />
@@ -42,15 +42,17 @@ function Loading() {
             </thead>
 
             <tbody className="w-full">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <TableItemSkeleton key={index} />
+              {latestFiles.map((item: FilesTableItemProps) => (
+                <FilesTableItem key={item.id} {...item} />
               ))}
             </tbody>
           </table>
-        </div>
-      </MainSection>
-    </>
+        ) : (
+          <EmptyRecentFiles />
+        )}
+      </div>
+    </MainSection>
   );
 }
 
-export default Loading;
+export default HomePageMainContent;
