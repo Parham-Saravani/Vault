@@ -14,18 +14,24 @@ async function HomeStatCards() {
   }
 
   const userStorageData = await userStorageDataQuery(token);
+  console.log(userStorageData);
+  
   const totalStorageUsed = calculateSize(
     userStorageData.storageData.storage_used,
+  );
+  const totalStorage = calculateSize(
+    userStorageData.storageData.total_storage,
+    false,
   );
   const mainPageStats = [
     {
       title: "Storage used",
-      description: `of ${userStorageData.storageData.total_storage} MB`,
+      description: `of ${totalStorage}`,
       value: totalStorageUsed,
     },
     {
       title: "Total files",
-      description: `+${userStorageData.storageData.files_count} this week`,
+      description: +userStorageData.storageData.files_count ? `+${userStorageData.storageData.files_count} this week` : "No files added this week",
       value: userStorageData.storageData.files_count,
     },
     {
@@ -35,7 +41,7 @@ async function HomeStatCards() {
     },
     {
       title: "Uploads today",
-      description: `+${userStorageData.filesUploadedToday} files uploaded today`,
+      description: +userStorageData.filesUploadedToday ? "You've been uploading today" : "No uploads today",
       value: userStorageData.filesUploadedToday,
     },
   ];
