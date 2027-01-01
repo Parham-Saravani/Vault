@@ -20,7 +20,7 @@ const inter = Inter({
 const gortesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-gortesk",
-  weight: ["300", "500", "400"],
+  weight: ["300","700"],
 });
 
 export default function RootLayout({ children }: LayoutProp) {
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProp) {
         className={`flex h-screen overflow-hidden ${inter.variable} ${gortesk.variable}`}
       >
         {children}
-        <Toaster position="top-right" expand/>
+        <Toaster position="top-right" expand />
       </body>
     </html>
   );
