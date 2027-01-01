@@ -8,9 +8,9 @@ async function HomeStatCards() {
   await connection();
   const cookie = await cookies();
   const token = cookie.get("auth-token")?.value;
-  
-  if(!token ){
-    throw new Error('Token Not-found')
+
+  if (!token) {
+    throw new Error("Token Not-found");
   }
 
   const userStorageData = await userStorageDataQuery(token);
